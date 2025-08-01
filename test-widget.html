@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Widget - Auto Chat Windice</title>
+    <link rel="stylesheet" href="floating-widget.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #1a1a2e;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            background: #16213e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1px solid #0f3460;
+        }
+        .status {
+            background: #0f3460;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        button {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #d73654;
+        }
+        .widget-demo {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎰 Teste - Widget Auto Chat Windice</h1>
+          <div class="test-section">
+            <h2>🧪 Instruções de Teste</h2>
+            <p>Esta página simula o ambiente do Windice para testar o widget flutuante.</p>
+            <ol>
+                <li>Certifique-se de que a extensão está carregada no Opera</li>
+                <li><strong>Para teste REAL:</strong> Vá para windice.io/pt (o widget aparece automaticamente)</li>
+                <li><strong>Para demonstração:</strong> Clique no botão "Mostrar Widget Demo" abaixo</li>
+                <li>Teste as funcionalidades do widget</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2>🎮 Demonstração do Widget</h2>
+            <div class="status">
+                <strong>Nota:</strong> Este é apenas uma demonstração visual do widget.<br>
+                <strong>Teste real:</strong> Acesse windice.io/pt com a extensão carregada no Opera.
+            </div>
+            
+            <button onclick="showWidgetDemo()">Mostrar Widget Demo</button>
+            <button onclick="hideWidgetDemo()">Ocultar Widget Demo</button>
+            <button onclick="toggleWidgetDemo()">Minimizar/Expandir Demo</button>
+        </div>        <div class="test-section">
+            <h2>✅ Checklist de Funcionalidades</h2>
+            <div class="status">
+                <h4>🎨 Demo Visual (Esta página):</h4>
+                <input type="checkbox" id="demo-appears"> Widget demo aparece<br>
+                <input type="checkbox" id="demo-draggable"> Widget demo é arrastável<br>
+                <input type="checkbox" id="demo-minimize"> Botão minimizar funciona<br>
+                <input type="checkbox" id="demo-toggle"> Toggle funciona<br>
+                <input type="checkbox" id="demo-timer"> Timer é exibido<br>
+                
+                <h4>🚀 Extensão Real (windice.io/pt):</h4>
+                <input type="checkbox" id="real-load"> Extensão carregada no Opera<br>
+                <input type="checkbox" id="real-site"> Acessou windice.io/pt<br>
+                <input type="checkbox" id="real-widget"> Widget aparece automaticamente<br>
+                <input type="checkbox" id="real-functional"> Todas as funções funcionam<br>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🎮 Simulação Windice</h2>
+            <div class="status">
+                <strong>Site:</strong> windice.io (simulado)<br>
+                <strong>Chat:</strong> Área de chat simulada<br>
+                <strong>Status:</strong> <span id="extension-status">Aguardando extensão...</span>
+            </div>
+            
+            <button onclick="simulateMessage()">Simular Envio de Mensagem</button>
+            <button onclick="checkWidget()">Verificar Widget</button>
+            <button onclick="testDrag()">Testar Arraste</button>
+        </div>
+
+        <div class="test-section">
+            <h2>📋 Log de Teste</h2>
+            <div id="test-log" class="status" style="height: 200px; overflow-y: auto;">
+                <p>Aguardando início dos testes...</p>
+            </div>
+        </div>
+    </div>    <script>
+        // Simula o ambiente windice.io para teste
+        let testLog = document.getElementById('test-log');
+        let logCount = 0;
+        let demoWidget = null;
+
+        function log(message) {
+            logCount++;
+            testLog.innerHTML += `<p>[${new Date().toLocaleTimeString()}] ${logCount}. ${message}</p>`;
+            testLog.scrollTop = testLog.scrollHeight;
+        }
+
+        function showWidgetDemo() {
+            if (demoWidget) {
+                hideWidgetDemo();
+            }
+            
+            log("🎨 Criando widget de demonstração...");
+            
+            demoWidget = document.createElement('div');
+            demoWidget.className = 'autochat-floating-widget widget-demo';
+            demoWidget.innerHTML = `
+                <div class="autochat-widget-header" id="demo-header">
+                    <h3 class="autochat-widget-title">
+                        <span class="autochat-status-indicator autochat-status-active"></span>
+                        Auto Chat Windice (Demo)
+                    </h3>
+                    <div class="autochat-widget-controls">
+                        <button class="autochat-widget-btn autochat-minimize-btn" onclick="toggleWidgetDemo()">−</button>
+                        <button class="autochat-widget-btn autochat-close-btn" onclick="hideWidgetDemo()">×</button>
+                    </div>
+                </div>
+                <div class="autochat-widget-content" id="demo-content">
+                    <div class="autochat-status-section">
+                        <span style="font-size: 12px; font-weight: bold;">Status:</span>
+                        <div class="autochat-toggle-container">
+                            <label class="autochat-toggle">
+                                <input type="checkbox" checked onclick="toggleDemo()">
+                                <span class="autochat-slider"></span>
+                            </label>
+                            <span class="autochat-status-text">Ativo (Demo)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="autochat-info-grid">
+                        <div class="autochat-info-item">
+                            <div class="autochat-info-label">Diário</div>
+                            <div class="autochat-info-value">23/50</div>
+                        </div>
+                        <div class="autochat-info-item">
+                            <div class="autochat-info-label">Hora</div>
+                            <div class="autochat-info-value">3/10</div>
+                        </div>
+                        <div class="autochat-info-item">
+                            <div class="autochat-info-label">Próximo</div>
+                            <div class="autochat-info-value" id="demo-timer">4m32s</div>
+                        </div>
+                        <div class="autochat-info-item">
+                            <div class="autochat-info-label">Operação</div>
+                            <div class="autochat-info-value">8h-22h</div>
+                        </div>
+                    </div>
+                    
+                    <div class="autochat-messages-section">
+                        <div class="autochat-messages-title">Últimas mensagens:</div>
+                        <div class="autochat-messages-list">
+                            <div class="autochat-message-item">
+                                <span class="autochat-message-text">Boa sorte para todos!</span>
+                                <span class="autochat-message-time">14:25</span>
+                            </div>
+                            <div class="autochat-message-item">
+                                <span class="autochat-message-text">Vamos ganhar hoje!</span>
+                                <span class="autochat-message-time">14:18</span>
+                            </div>
+                            <div class="autochat-message-item">
+                                <span class="autochat-message-text">Que a sorte sorria!</span>
+                                <span class="autochat-message-time">14:10</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="autochat-actions">
+                        <button class="autochat-btn" onclick="refreshDemo()">Atualizar</button>
+                        <button class="autochat-btn autochat-btn-danger" onclick="resetDemo()">Reset</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(demoWidget);
+            log("✅ Widget de demonstração criado com sucesso!");
+            
+            // Simular timer decrescente
+            startDemoTimer();
+            
+            // Tornar o widget arrastável
+            makeDemoWidgetDraggable();
+        }
+
+        function hideWidgetDemo() {
+            if (demoWidget) {
+                demoWidget.remove();
+                demoWidget = null;
+                log("🗑️ Widget de demonstração removido");
+            }
+        }
+
+        function toggleWidgetDemo() {
+            if (!demoWidget) return;
+            
+            const content = demoWidget.querySelector('#demo-content');
+            const btn = demoWidget.querySelector('.autochat-minimize-btn');
+            
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                btn.textContent = '−';
+                demoWidget.classList.remove('minimized');
+                log("📖 Widget expandido");
+            } else {
+                content.style.display = 'none';
+                btn.textContent = '+';
+                demoWidget.classList.add('minimized');
+                log("📄 Widget minimizado");
+            }
+        }
+
+        function toggleDemo() {
+            log("🔄 Toggle ativado no widget demo");
+        }
+
+        function refreshDemo() {
+            log("🔄 Atualizando dados do widget demo...");
+        }
+
+        function resetDemo() {
+            if (confirm('Resetar contadores do demo?')) {
+                log("🔄 Contadores do demo resetados");
+            }
+        }
+
+        let demoTimer = 272; // 4m32s em segundos
+        function startDemoTimer() {
+            setInterval(() => {
+                if (!demoWidget) return;
+                
+                const timerElement = demoWidget.querySelector('#demo-timer');
+                if (!timerElement) return;
+                
+                const minutes = Math.floor(demoTimer / 60);
+                const seconds = demoTimer % 60;
+                timerElement.textContent = `${minutes}m${seconds.toString().padStart(2, '0')}s`;
+                
+                demoTimer--;
+                if (demoTimer < 0) {
+                    demoTimer = 480; // Reset para 8 minutos
+                }
+            }, 1000);
+        }        function makeDemoWidgetDraggable() {
+            if (!demoWidget) return;
+            
+            const header = demoWidget.querySelector('#demo-header');
+            let isDragging = false;
+            let offset = { x: 0, y: 0 };
+              header.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                const rect = demoWidget.getBoundingClientRect();
+                offset.x = e.clientX - rect.left;
+                offset.y = e.clientY - rect.top;
+                header.style.cursor = 'grabbing';
+                
+                // Adiciona classe para prevenir seleção de texto durante o arraste
+                // Esta classe impede a seleção acidental de texto da página durante drag
+                document.body.classList.add('autochat-dragging');
+            });
+            
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging || !demoWidget) return;
+                
+                e.preventDefault();
+                const x = e.clientX - offset.x;
+                const y = e.clientY - offset.y;
+                
+                const maxX = window.innerWidth - demoWidget.offsetWidth;
+                const maxY = window.innerHeight - demoWidget.offsetHeight;
+                
+                const finalX = Math.max(0, Math.min(x, maxX));
+                const finalY = Math.max(0, Math.min(y, maxY));
+                
+                demoWidget.style.left = finalX + 'px';
+                demoWidget.style.top = finalY + 'px';
+                demoWidget.style.right = 'auto';
+            });
+            
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    header.style.cursor = 'move';
+                    
+                    // Remove classe ao finalizar o arraste
+                    document.body.classList.remove('autochat-dragging');
+                    
+                    log("📍 Widget reposicionado");
+                }
+            });
+        }
+
+        function simulateMessage() {
+            log("🚀 Simulando envio de mensagem para o chat...");
+            // Dispara evento personalizado que o content script pode detectar
+            window.dispatchEvent(new CustomEvent('windice-message-sent', {
+                detail: { message: 'Mensagem de teste #' + Math.floor(Math.random() * 1000) }
+            }));
+        }
+
+        function checkWidget() {
+            // Verifica tanto widget real quanto demo
+            const realWidget = document.querySelector('.autochat-floating-widget:not(.widget-demo)');
+            const demoWidget = document.querySelector('.widget-demo');
+            
+            if (realWidget) {
+                log("✅ Widget REAL encontrado! A extensão está funcionando.");
+                log("📍 Posição: " + realWidget.style.left + ", " + realWidget.style.top);
+            } else if (demoWidget) {
+                log("🎨 Widget DEMO encontrado! (Para ver o real, acesse windice.io/pt)");
+            } else {
+                log("❌ Nenhum widget encontrado.");
+                log("💡 Para widget real: Carregue a extensão e acesse windice.io/pt");
+                log("💡 Para demonstração: Clique em 'Mostrar Widget Demo'");
+            }
+        }
+
+        function testDrag() {
+            const anyWidget = document.querySelector('.autochat-floating-widget');
+            if (anyWidget) {
+                log("🖱️ Widget encontrado para teste de arraste");
+                const dragHandle = anyWidget.querySelector('.autochat-widget-header');
+                if (dragHandle) {
+                    log("✅ Handle de arraste encontrado");
+                } else {
+                    log("❌ Handle de arraste não encontrado");
+                }
+            } else {
+                log("❌ Widget não encontrado para teste de arraste");
+            }
+        }
+
+        // Monitora eventos da extensão
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'autochat-widget-loaded') {
+                log("🎉 Widget carregado com sucesso!");
+                document.getElementById('extension-status').textContent = 'Widget ativo';
+            }
+        });
+
+        // Log inicial
+        window.addEventListener('load', function() {
+            log("🌐 Página de teste carregada");
+            log("🔍 Para testar a extensão REAL: acesse windice.io/pt");
+            log("🎨 Para demonstração visual: clique em 'Mostrar Widget Demo'");
+            
+            setTimeout(() => {
+                checkWidget();
+            }, 2000);
+        });
+
+        // Simula windice.io no URL
+        document.title = "Teste Widget - Auto Chat Windice";
+    </script>
+</body>
+</html>

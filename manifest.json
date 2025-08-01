@@ -1,0 +1,23 @@
+{
+    "manifest_version": 3,
+    "name": "Auto Chat Windice",
+    "author": "Francis Santiago",
+    "version": "1.0",
+    "description": "Envia mensagens automaticamente em horários aleatórios no chat do site Windice.",
+    "permissions": ["scripting", "activeTab", "storage"],
+    "host_permissions": ["<all_urls>"],
+    "action": {
+      "default_title": "Chat Auto Messenger",
+      "default_popup": "popup.html"
+    },
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["https://windice.io/pt/*"],
+        "js": ["content.js"],
+        "css": ["floating-widget.css"]
+      }
+    ]
+  }

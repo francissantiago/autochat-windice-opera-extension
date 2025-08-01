@@ -1,0 +1,352 @@
+/* Widget flutuante na página */
+.autochat-floating-widget {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 320px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 999999;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.autochat-floating-widget.minimized {
+    height: 50px;
+    overflow: hidden;
+}
+
+.autochat-widget-header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px 15px;
+    border-radius: 12px 12px 0 0;
+    cursor: move;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.autochat-widget-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.autochat-widget-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.autochat-widget-btn {
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.autochat-widget-btn:hover {
+    transform: scale(1.1);
+}
+
+.autochat-minimize-btn {
+    background: #f39c12;
+    color: white;
+}
+
+.autochat-close-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.autochat-widget-content {
+    padding: 15px;
+}
+
+.autochat-status-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.autochat-toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.autochat-toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+}
+
+.autochat-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.autochat-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.3);
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.autochat-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.autochat-toggle input:checked + .autochat-slider {
+    background-color: #4CAF50;
+}
+
+.autochat-toggle input:checked + .autochat-slider:before {
+    transform: translateX(20px);
+}
+
+.autochat-status-text {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.autochat-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.autochat-info-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.autochat-info-label {
+    font-size: 10px;
+    opacity: 0.8;
+    margin-bottom: 2px;
+}
+
+.autochat-info-value {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.autochat-messages-section {
+    margin-top: 15px;
+}
+
+.autochat-messages-title {
+    font-size: 12px;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.autochat-messages-list {
+    max-height: 100px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.autochat-message-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 6px;
+    margin-bottom: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.autochat-message-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 8px;
+}
+
+.autochat-message-time {
+    opacity: 0.7;
+    font-size: 9px;
+}
+
+.autochat-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.autochat-btn {
+    flex: 1;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.autochat-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.autochat-btn-danger {
+    background: rgba(231, 76, 60, 0.8);
+}
+
+.autochat-btn-danger:hover {
+    background: rgba(231, 76, 60, 1);
+}
+
+/* Scrollbar personalizada */
+.autochat-messages-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.autochat-messages-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.autochat-messages-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+.autochat-messages-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Animação de entrada */
+@keyframes autochatSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.autochat-floating-widget {
+    animation: autochatSlideIn 0.5s ease-out;
+}
+
+/* Efeito hover no widget */
+.autochat-floating-widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Indicador de status */
+.autochat-status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.autochat-status-active {
+    background: #4CAF50;
+    box-shadow: 0 0 10px #4CAF50;
+}
+
+.autochat-status-inactive {
+    background: #f44336;
+    box-shadow: 0 0 10px #f44336;
+}
+
+/* Prevenção de seleção durante drag */
+.autochat-floating-widget {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.autochat-widget-header {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Classes aplicadas durante o drag */
+.autochat-dragging {
+    cursor: grabbing !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+.autochat-dragging * {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    pointer-events: none !important;
+}
+
+.autochat-dragging .autochat-floating-widget {
+    pointer-events: auto !important;
+}
+
+/* Desativar seleção global durante arraste */
+.autochat-dragging::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999990; /* Abaixo do widget mas acima de todo o resto */
+    cursor: grabbing;
+}
